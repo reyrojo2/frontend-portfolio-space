@@ -1,0 +1,31 @@
+{
+  "profile": {
+    "id": 1,
+    "fullName": "Miguel Centellas",
+    "title": "Desarrollador de software",
+    "email": "miguelcentellas@gmail.com",
+    "bio": "Ejemplo local de navegación para desarrollo",
+    "githubUrl": "https://github.com/reyrojo2"
+  },
+  "galaxies": [
+    {
+      "id": 1,
+      "name": "Proyecto Cultivarium",
+      "description": "Mini-proyecto ejemplo",
+      "type": "loose-project",
+      "xpPoints": 50,
+      "planets": [
+        {
+          "id": 1,
+          "name": "Cultivarium",
+          "description": "Demo project",
+          "model3dGlb": "/assets/models/example-ship.gltf",
+          "planetSeed": 90125,
+          "moons": [
+            { "name": "JavaScript", "model3dGlb": "/assets/models/javascript-moon.gltf" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+---
+import ChoiceTable from '../components/ChoiceTable.astro';
+import LanguageSelector from '../components/LanguageSelector.astro';
+
+const url = new URL(Astro.request.url);
+const langParam = url.searchParams.get('lang') ?? 'es';
+---
+<!doctype html>
+<html lang={langParam}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miguel Centellas - Portafolio</title>
+    <style>
+      :root{color-scheme: dark}
+      body{margin:0;background:#000;color:#fff;font-family:Inter, system-ui, sans-serif}
+      .center{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}
+      .type{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;white-space:pre-wrap;font-size:20px;text-align:center}
+      .controls{margin-top:24px}
+    </style>
+  </head>
+  <body>
+    <main class="center">
+      <div id="console" class="type" data-lines='["Desarrollador de software","Miguel Centellas - Portafolio","Escoge cómo quieres vivir la experiencia:"]'></div>
+      <div class="controls">
+        <ChoiceTable lang={langParam} />
+      </div>
+      <div style="position:fixed;bottom:18px;right:18px">
+        <LanguageSelector current={langParam} />
+      </div>
+    </main>
+
+    <script type="module">
+      const el = document.getElementById('console');
+      const lines = JSON.parse(el.dataset.lines || '[]');
+      const delayBetweenLines = 700;
+
+      async function typeText(target, text){
+        target.textContent = '';
+        for(const ch of text){
+          target.textContent += ch;
+          await new Promise(r=>setTimeout(r, 35));
+        }
+      }
+
+      (async ()=>{
+        for(const line of lines){
+          await typeText(el, line);
+          await new Promise(r=>setTimeout(r, delayBetweenLines));
+        }
+      })();
+    </script>
+  </body>
+</html>

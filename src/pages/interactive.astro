@@ -1,0 +1,48 @@
+---
+import LanguageSelector from '../components/LanguageSelector.astro';
+
+const url = new URL(Astro.request.url);
+const langParam = url.searchParams.get('lang') ?? 'es';
+---
+<!doctype html>
+<html lang={langParam}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Experiencia Inmersiva — Miguel Centellas</title>
+    <style>
+      :root{--accent:#ff385c}
+      body{margin:0;background:radial-gradient(ellipse at center,#020214 0%, #000 60%);color:#fff;overflow:hidden;font-family:Inter, system-ui, sans-serif}
+      /* subtle stars background - canvas will sit on top but keep for non-3d fallback */
+      body::after{content:'';position:fixed;inset:0;background-image:radial-gradient(#ffffff11 1px, transparent 1px);background-size:60px 60px;opacity:0.06;pointer-events:none}
+      #canvas-wrap{position:fixed;inset:0;z-index:0}
+      #canvas-wrap canvas{width:100% !important;height:100% !important;display:block}
+      .hud{position:fixed;left:18px;top:18px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.2));padding:12px;border-radius:8px;z-index:6;border:1px solid rgba(255,255,255,0.04)}
+      .hud span{color:var(--accent);font-weight:600}
+      .prompt{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:8;animation:fadeIn .6s}
+      .modal{background:linear-gradient(180deg,#07070a,#0b0b10);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);box-shadow:0 8px 30px rgba(0,0,0,0.6);min-width:320px}
+      .modal h3{margin:0 0 8px}
+      .modal p{margin:0 0 14px;color:#cfcfe6}
+      .modal button{margin-right:8px;padding:10px 14px;border-radius:8px;border:0;background:transparent;color:#fff;cursor:pointer}
+      .modal button#start-music{background:var(--accent);color:#fff}
+      .modal button#start-no-music{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+      @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    </style>
+  </head>
+  <body>
+    <div id="canvas-wrap"></div>
+    <div class="hud">Panel de control — Energía: <span id="energy">0</span></div>
+    <div style="position:fixed;right:18px;bottom:18px"><LanguageSelector current={langParam} /></div>
+
+    <div id="welcome" class="prompt">
+      <div class="modal">
+        <h3>Experiencia inmersiva (recomendada)</h3>
+        <p>Se recomienda usar audífonos. ¿Activar música de fondo?</p>
+        <button id="start-music">Sí, iniciar</button>
+        <button id="start-no-music">Iniciar sin música</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/components/space-loader.ts" async></script>
+  </body>
+</html>

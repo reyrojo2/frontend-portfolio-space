@@ -1,0 +1,23 @@
+---
+const { profile } = Astro.props;
+---
+<style>
+  .hero{padding:80px 20px 40px;background:linear-gradient(180deg,#050816 0%,#0b0b1a 60%);color:#fff}
+  .hero-inner{max-width:1100px;margin:0 auto;display:flex;gap:24px;align-items:center}
+  .hero-text{flex:1}
+  .title{font-size:32px;margin:0 0 8px}
+  .subtitle{color:#cfcfe6;margin:0 0 16px}
+  .cta{display:inline-block;padding:10px 16px;background:#ff385c;border-radius:8px;color:#fff;text-decoration:none}
+  .avatar{width:120px;height:120px;border-radius:12px;background:linear-gradient(135deg,#222,#333);display:flex;align-items:center;justify-content:center;color:#fff}
+</style>
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1 class="title">{profile.fullName}</h1>
+      <div class="subtitle">{profile.title}</div>
+      <p>{profile.bio}</p>
+      <a class="cta" href="/interactive?lang=es">Probar experiencia inmersiva</a>
+    </div>
+    <div class="avatar">MC</div>
+  </div>
+</div>

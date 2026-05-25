@@ -1,0 +1,42 @@
+---
+import { fetchProfiles, fetchProjects, fetchExperiences, fetchStudies } from '../lib/api';
+import Hero from '../components/Hero.astro';
+import ProjectsList from '../components/ProjectsList.astro';
+
+const lang = new URL(Astro.request.url).searchParams.get('lang') ?? 'es';
+const profiles = await fetchProfiles(lang);
+const projects = await fetchProjects(lang);
+const experiences = await fetchExperiences(lang);
+const studies = await fetchStudies(lang);
+const profile = profiles[0] ?? { fullName: 'Miguel Centellas', title: 'Desarrollador' };
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{profile.fullName} — Portafolio</title>
+  </head>
+  <body style="margin:0;font-family:Inter, system-ui, sans-serif;background:#0b0b12;color:#fff">
+    <Hero profile={profile} />
+
+    <section style="max-width:1100px;margin:24px auto;padding:0 20px">
+      <h3>Proyectos</h3>
+      <ProjectsList projects={projects} />
+    </section>
+
+    <section style="max-width:1100px;margin:24px auto;padding:0 20px">
+      <h3>Experiencias</h3>
+      <ul>
+        {experiences.map(e=> <li><strong>{e.name}</strong> — {e.company ?? e.institution} ({e.xpPoints ?? ''} xp)</li>)}
+      </ul>
+    </section>
+
+    <section style="max-width:1100px;margin:24px auto;padding:0 20px 80px">
+      <h3>Estudios</h3>
+      <ul>
+        {studies.map(s=> <li><strong>{s.name}</strong> — {s.institution}</li>)}
+      </ul>
+    </section>
+  </body>
+</html>

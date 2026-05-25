@@ -1,0 +1,13 @@
+---
+const { lang = 'es' } = Astro.props;
+---
+<style>
+  .table{display:flex;gap:12px}
+  .option{padding:12px 20px;border:1px solid rgba(255,255,255,0.08);border-radius:8px;cursor:pointer;background:rgba(255,255,255,0.02)}
+  .recommended{box-shadow:0 4px 18px rgba(255,0,0,0.08);border-color:rgba(255,0,0,0.2)}
+</style>
+
+<div class="table">
+  <a class="option" href={`/traditional?lang=${lang}`}>Portafolio Tradicional</a>
+  <a class="option recommended" href={`/interactive?lang=${lang}`}>Experiencia Inmersiva (Recomendada)</a>
+</div>

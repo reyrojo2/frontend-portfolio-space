@@ -1,0 +1,19 @@
+---
+const { current = 'es' } = Astro.props;
+---
+<div>
+  <select id="lang-select">
+    <option value="es" selected={current === 'es'}>Español</option>
+    <option value="en" selected={current === 'en'}>English</option>
+  </select>
+
+  <script>
+    const sel = document.getElementById('lang-select');
+    sel.addEventListener('change', (e)=>{
+      const lang = e.target.value;
+      const url = new URL(window.location.href);
+      url.searchParams.set('lang', lang);
+      window.location.href = url.toString();
+    });
+  </script>
+</div>

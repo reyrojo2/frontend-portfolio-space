@@ -1,0 +1,19 @@
+---
+const { projects = [] } = Astro.props;
+---
+<style>
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:24px 20px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04)}
+  .card h4{margin:0 0 8px}
+  .meta{font-size:13px;color:#cfcfe6}
+</style>
+<div class="grid">
+  {projects.map(p=> (
+    <article class="card">
+      <h4>{p.name}</h4>
+      <div class="meta">{p.galaxyName ?? ''}</div>
+      <p style="font-size:14px">{p.description}</p>
+      {p.liveUrl ? <a href={p.liveUrl} target="_blank" rel="noreferrer">Ver demo</a> : null}
+    </article>
+  ))}
+</div>
