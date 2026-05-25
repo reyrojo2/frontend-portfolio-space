@@ -230,8 +230,30 @@ async function initScene(nav, music){
 
   const spaceship = await loadSpaceshipModel('/assets/models/spaceship.glb');
   if (spaceship) {
-    spaceship.scale.setScalar(0.75);
-    spaceship.rotation.x = Math.PI / 2;
+    // scale spaceship relative to scene objects (planets)
+    try {
+      const bbox = new THREE.Box3().setFromObject(spaceship);
+      const size = new THREE.Vector3();
+      bbox.getSize(size);
+      const maxDim = Math.max(size.x, size.y, size.z) || 1;
+      const desiredMax = 0.9; // aim for roughly this size in world units
+      const scaleFactor = desiredMax / maxDim;
+      spaceship.scale.setScalar(scaleFactor);
+    } catch (e) {
+      spaceship.scale.setScalar(0.45);
+    }
+    // Center the model geometry so the ship's pivot is at the visual center
+    try {
+      const bbox2 = new THREE.Box3().setFromObject(spaceship);
+      const center = new THREE.Vector3();
+      bbox2.getCenter(center);
+      spaceship.position.sub(center);
+      spaceship.position.y = 0;
+    } catch (e) {
+      // ignore bounding box errors
+    }
+    // Reset model rotation so shipGroup rotation controls the facing direction
+    spaceship.rotation.set(0, 0, 0);
     shipGroup.clear();
     shipGroup.add(spaceship);
   }
@@ -268,8 +290,46 @@ async function initScene(nav, music){
     if (event.key === 'e' || event.key === 'E') movement.down = false;
   });
 
+  // pointer drag to rotate camera
+  function onPointerDown(e){
+    isDragging = true;
+    lastPointerX = e.clientX;
+    lastPointerY = e.clientY;
+    document.body.style.cursor = 'grabbing';
+    e.preventDefault();
+  }
+  function onPointerMove(e){
+    if (!isDragging) return;
+    const dx = e.clientX - lastPointerX;
+    const dy = e.clientY - lastPointerY;
+    lastPointerX = e.clientX;
+    lastPointerY = e.clientY;
+    cameraYaw -= dx * 0.0035;
+    cameraPitch -= dy * 0.0035;
+    cameraPitch = Math.max(-1.25, Math.min(1.25, cameraPitch));
+  }
+  function onPointerUp(){
+    isDragging = false;
+    document.body.style.cursor = '';
+  }
+  window.addEventListener('pointerdown', onPointerDown);
+  window.addEventListener('pointermove', onPointerMove);
+  window.addEventListener('pointerup', onPointerUp);
+  // wheel to zoom
+  window.addEventListener('wheel', (ev) => {
+    cameraDistance += ev.deltaY * 0.01;
+    cameraDistance = Math.max(2.0, Math.min(20, cameraDistance));
+  }, { passive: true });
+
   const clock = new THREE.Clock();
-  const cameraOffset = new THREE.Vector3(0, 1.8, 6.2);
+  let cameraYaw = 0;
+  let cameraPitch = 0;
+  let cameraDistance = 6.2;
+  const cameraHeightBase = 1.8;
+  const cameraOffset = new THREE.Vector3(0, cameraHeightBase, cameraDistance);
+  let isDragging = false;
+  let lastPointerX = 0;
+  let lastPointerY = 0;
 
   function animate(){
     const delta = clock.getDelta();
@@ -286,7 +346,11 @@ async function initScene(nav, music){
     if (movement.down) shipGroup.position.y -= speed * delta * 0.4;
 
     const camTarget = shipGroup.position.clone();
-    const desiredCamera = shipGroup.position.clone().add(cameraOffset.clone().applyQuaternion(shipGroup.quaternion));
+    // compute offset from yaw/pitch and distance
+    const offset = new THREE.Vector3(0, cameraHeightBase, cameraDistance);
+    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(cameraPitch, cameraYaw, 0, 'YXZ'));
+    offset.applyQuaternion(q);
+    const desiredCamera = shipGroup.position.clone().add(offset.applyQuaternion(shipGroup.quaternion));
     camera.position.lerp(desiredCamera, 0.16);
     camera.lookAt(camTarget);
 
