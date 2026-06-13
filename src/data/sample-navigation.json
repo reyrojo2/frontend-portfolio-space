@@ -2,27 +2,195 @@
   "profile": {
     "id": 1,
     "fullName": "Miguel Centellas",
-    "title": "Desarrollador de software",
+    "title": "Software Developer & Data Specialist",
     "email": "miguelcentellas@gmail.com",
-    "bio": "Ejemplo local de navegación para desarrollo",
+    "bio": "Desarrollador de software y líder operativo orientado a resultados. Fusiono liderazgo de equipos con dominio técnico en Python, SQL y automatización para resolver problemas de negocio complejos.",
     "githubUrl": "https://github.com/reyrojo2"
   },
   "galaxies": [
     {
       "id": 1,
+      "name": "Supervisor Senior | Automatización y BI",
+      "description": "Liderazgo híbrido de operaciones y tecnología para un equipo de 10+ personas, construyendo herramientas internas, pipelines de extracción y monitoreo en tiempo real.",
+      "type": "experience",
+      "startDate": "2025-09-01",
+      "endDate": null,
+      "xpPoints": 260,
+      "company": "GRUPO RECUPERA",
+      "institution": null,
+      "title": null,
+      "planets": [
+        {
+          "id": 2,
+          "name": "Portal Interno SSOT",
+          "description": "Portal interno para centralizar horarios, organigramas y reportes como fuente única de verdad para la gestión del personal, construido con enfoque DDD.",
+          "model3dGlb": "/assets/models/stack/python.glb,/assets/models/stack/dash.glb,/assets/models/stack/sqlserver.glb,/assets/models/stack/docker.glb,/assets/models/stack/gitea.glb,/assets/models/stack/cache.glb",
+          "repositoryUrl": null,
+          "liveUrl": null,
+          "planetSeed": 44831,
+          "moons": [
+            { "name": "Python", "model3dGlb": "/assets/models/stack/python.glb" },
+            { "name": "Dash", "model3dGlb": "/assets/models/stack/dash.glb" },
+            { "name": "SQL Server", "model3dGlb": "/assets/models/stack/sqlserver.glb" },
+            { "name": "Docker", "model3dGlb": "/assets/models/stack/docker.glb" },
+            { "name": "Gitea", "model3dGlb": "/assets/models/stack/gitea.glb" },
+            { "name": "Caché", "model3dGlb": "/assets/models/stack/cache.glb" }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "CRM Agent Extension",
+          "description": "Extensión de navegador para CRM con feature flags, carga dinámica por rol/grupo/página, sincronización remota, dashboard de supervisor y reglas operativas.",
+          "model3dGlb": "/assets/models/stack/javascript.glb,/assets/models/stack/aspnet.glb,/assets/models/stack/websocket.glb,/assets/models/stack/extensions.glb,/assets/models/stack/fastapi.glb,/assets/models/stack/sqlserver.glb,/assets/models/stack/gitea.glb",
+          "repositoryUrl": null,
+          "liveUrl": null,
+          "planetSeed": 77214,
+          "moons": [
+            { "name": "JavaScript", "model3dGlb": "/assets/models/stack/javascript.glb" },
+            { "name": "Browser Extensions API", "model3dGlb": "/assets/models/stack/extensions.glb" },
+            { "name": "WebSocket", "model3dGlb": "/assets/models/stack/websocket.glb" },
+            { "name": "ASP.NET", "model3dGlb": "/assets/models/stack/aspnet.glb" },
+            { "name": "FastAPI", "model3dGlb": "/assets/models/stack/fastapi.glb" },
+            { "name": "SQL Server", "model3dGlb": "/assets/models/stack/sqlserver.glb" },
+            { "name": "Gitea", "model3dGlb": "/assets/models/stack/gitea.glb" }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Pipeline de Automatización Claro Ecuador",
+          "description": "Automatización de procesos CRM con Python, arquitectura limpia y patrón Page Object Model, ejecutado como servicio Windows con WinSW.",
+          "model3dGlb": "/assets/models/stack/python.glb,/assets/models/stack/sqlserver.glb,/assets/models/stack/gitea.glb,/assets/models/stack/winsw.glb,/assets/models/stack/powerbi.glb",
+          "repositoryUrl": null,
+          "liveUrl": null,
+          "planetSeed": 66302,
+          "moons": [
+            { "name": "Python", "model3dGlb": "/assets/models/stack/python.glb" },
+            { "name": "SQL Server", "model3dGlb": "/assets/models/stack/sqlserver.glb" },
+            { "name": "WinSW", "model3dGlb": "/assets/models/stack/winsw.glb" },
+            { "name": "Gitea", "model3dGlb": "/assets/models/stack/gitea.glb" },
+            { "name": "Power BI", "model3dGlb": "/assets/models/stack/powerbi.glb" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Supervisor | Automatización con Python",
+      "description": "Transformación de procesos manuales mediante software a medida, trazabilidad operativa y automatización de flujos críticos con protección de datos sensibles.",
+      "type": "experience",
+      "startDate": "2020-12-01",
+      "endDate": "2025-08-31",
+      "xpPoints": 220,
+      "company": "PARTNER SERVICE S.A.C",
+      "institution": null,
+      "title": null,
+      "planets": [
+        {
+          "id": 5,
+          "name": "Servidor Ticketera Extension API",
+          "description": "API REST en FastAPI para tickets, sincronización, TMO, operaciones masivas y feature flags para la extensión CRM, con capas repository/services/routes.",
+          "model3dGlb": "/assets/models/stack/python.glb,/assets/models/stack/fastapi.glb,/assets/models/stack/docker.glb,/assets/models/stack/sqlserver.glb,/assets/models/stack/gitea.glb,/assets/models/stack/grafana.glb,/assets/models/stack/powerbi.glb,/assets/models/stack/websocket.glb",
+          "repositoryUrl": null,
+          "liveUrl": null,
+          "planetSeed": 55819,
+          "moons": [
+            { "name": "Python", "model3dGlb": "/assets/models/stack/python.glb" },
+            { "name": "FastAPI", "model3dGlb": "/assets/models/stack/fastapi.glb" },
+            { "name": "SQL Server", "model3dGlb": "/assets/models/stack/sqlserver.glb" },
+            { "name": "WebSocket", "model3dGlb": "/assets/models/stack/websocket.glb" },
+            { "name": "Docker", "model3dGlb": "/assets/models/stack/docker.glb" },
+            { "name": "Grafana", "model3dGlb": "/assets/models/stack/grafana.glb" },
+            { "name": "Power BI", "model3dGlb": "/assets/models/stack/powerbi.glb" },
+            { "name": "Gitea", "model3dGlb": "/assets/models/stack/gitea.glb" }
+          ]
+        },
+        {
+          "id": 6,
+          "name": "Email Search Bot",
+          "description": "Bot en Python para buscar y descargar correos/adjuntos vía IMAP-POP3, operado desde Telegram con control de autorizaciones por nivel de usuario.",
+          "model3dGlb": "/assets/models/stack/python.glb,/assets/models/stack/redis.glb,/assets/models/stack/mariadb.glb,/assets/models/stack/telegrambotapi.glb,/assets/models/stack/imap.glb,/assets/models/stack/github.glb",
+          "repositoryUrl": "https://github.com/reyrojo2/Email-search-bot",
+          "liveUrl": null,
+          "planetSeed": 73468,
+          "moons": [
+            { "name": "Python", "model3dGlb": "/assets/models/stack/python.glb" },
+            { "name": "Telegram Bot API", "model3dGlb": "/assets/models/stack/telegrambotapi.glb" },
+            { "name": "IMAP", "model3dGlb": "/assets/models/stack/imap.glb" },
+            { "name": "Redis", "model3dGlb": "/assets/models/stack/redis.glb" },
+            { "name": "MariaDB", "model3dGlb": "/assets/models/stack/mariadb.glb" },
+            { "name": "Github", "model3dGlb": "/assets/models/stack/github.glb" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Team Leader",
+      "description": "Dirección estratégica de la operación diaria, cumplimiento de SLAs/KPIs, optimización de talento y mitigación proactiva de riesgos.",
+      "type": "experience",
+      "startDate": "2018-01-01",
+      "endDate": "2020-12-31",
+      "xpPoints": 150,
+      "company": "MULTI GESTION ASSIST PERU S.A.C.",
+      "institution": null,
+      "title": null,
+      "planets": []
+    },
+    {
+      "id": 1,
+      "name": "Computación e Informática",
+      "description": "Formación técnica especializada en desarrollo de software, arquitectura de sistemas, modelado de datos y patrones de diseño (MVC, POO).",
+      "type": "study",
+      "startDate": "2024-11-01",
+      "endDate": "2026-11-30",
+      "xpPoints": null,
+      "company": null,
+      "institution": "Cibertec",
+      "title": "Computación e Informática",
+      "planets": [
+        {
+          "id": 7,
+          "name": "MisMonedas",
+          "description": "Aplicación web dinámica para la gestión de presupuestos, ingresos y egresos personales con arquitectura MVC, Tomcat, Nginx y HTTPS.",
+          "model3dGlb": "/assets/models/stack/java.glb,/assets/models/stack/tomcat.glb,/assets/models/stack/jsp.glb,/assets/models/stack/github.glb",
+          "repositoryUrl": "https://github.com/reyrojo2/MisMonedas",
+          "liveUrl": "https://mismonedas.duckdns.org/",
+          "planetSeed": 38291,
+          "moons": [
+            { "name": "Java", "model3dGlb": "/assets/models/stack/java.glb" },
+            { "name": "Apache Tomcat 11", "model3dGlb": "/assets/models/stack/tomcat.glb" },
+            { "name": "JSP", "model3dGlb": "/assets/models/stack/jsp.glb" },
+            { "name": "Github", "model3dGlb": "/assets/models/stack/github.glb" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1,
       "name": "Proyecto Cultivarium",
-      "description": "Mini-proyecto ejemplo",
+      "description": "Prototipo de simulador agrícola para NASA Space Apps Challenge 2025, con tablero interactivo para decisiones estratégicas sobre parcelas e indicadores satelitales.",
       "type": "loose-project",
-      "xpPoints": 50,
+      "startDate": null,
+      "endDate": null,
+      "xpPoints": null,
+      "company": null,
+      "institution": null,
+      "title": null,
       "planets": [
         {
           "id": 1,
-          "name": "Cultivarium",
-          "description": "Demo project",
-          "model3dGlb": "/assets/models/example-ship.gltf",
+          "name": "Proyecto Cultivarium",
+          "description": "Prototipo de simulador agrícola para NASA Space Apps Challenge 2025, con tablero interactivo para decisiones estratégicas sobre parcelas, indicadores satelitales, clima, economía y alertas en tiempo real.",
+          "model3dGlb": "/assets/models/stack/javascript.glb,/assets/models/stack/html5.glb,/assets/models/stack/phaser3.glb,/assets/models/stack/vite.glb,/assets/models/stack/github.glb",
+          "repositoryUrl": "https://github.com/reyrojo2/Project-Cultivarium",
+          "liveUrl": "https://cultivariumproject.earth/",
           "planetSeed": 90125,
           "moons": [
-            { "name": "JavaScript", "model3dGlb": "/assets/models/javascript-moon.gltf" }
+            { "name": "JavaScript", "model3dGlb": "/assets/models/stack/javascript.glb" },
+            { "name": "Phaser 3", "model3dGlb": "/assets/models/stack/phaser3.glb" },
+            { "name": "Vite", "model3dGlb": "/assets/models/stack/vite.glb" },
+            { "name": "HTML5 Canvas", "model3dGlb": "/assets/models/stack/html5.glb" },
+            { "name": "Github", "model3dGlb": "/assets/models/stack/github.glb" }
           ]
         }
       ]
